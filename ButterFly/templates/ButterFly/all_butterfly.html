@@ -1,0 +1,28 @@
+<!doctype html>
+{% extends "layout.html" %} {% block title %} Home page content goes here.
+{%endblock %} {% block content %}
+<h1 class="text-2xl text-center font-bold text-gray-800 m-4">
+  All butterflies are beautiful!
+</h1>
+
+<div class="grid grid-cols-3 gap-4 m-4">
+  {% for butterfly in butterflies %}
+  <div class="bg-gray-200 rounded-lg shadow-md p-4">
+    <img
+      class="w-full h-64 object-cover"
+      src="{{ butterfly.image.url }}"
+      alt="{{ butterfly.name }}"
+    />
+    <h3 class="text-lg text-blue-500 font-bold">{{ butterfly.name }}</h3>
+    <a href="{% url 'butterfly_detail' butterfly.id %}">
+      <button
+        type="button"
+        class="bg-pink-500 block w-full hover:bg-pink-700 text-white font-bold py-2 px-4 rounded"
+      >
+        {{ butterfly.type}} - {{ butterfly.id}}
+      </button>
+    </a>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

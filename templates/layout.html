@@ -1,0 +1,17 @@
+{% load static tailwind_tags %} {% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %} ButterFly {% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
+    {% tailwind_css %}
+  </head>
+  <body class="bg-blue-400">
+    <nav class="bg-gray-800 font-bold text-center text-2xl text-white p-4">
+      This is the navbar bar
+    </nav>
+    {% block content %}{% endblock %}
+  </body>
+</html>

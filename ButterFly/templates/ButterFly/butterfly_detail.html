@@ -1,0 +1,42 @@
+<!doctype html>
+{% extends "layout.html" %} {% block title %} Home page content goes here.
+{%endblock %} {% block content %}
+<div class="flex items-center relative m-4">
+  <a
+    href="{% url 'all_butterfly' %}"
+    class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-700"
+  >
+    Back
+  </a>
+
+  <h1
+    class="absolute left-1/2 -translate-x-1/2 text-2xl font-bold text-gray-800"
+  >
+    All butterflies are beautiful!
+  </h1>
+</div>
+<div
+  class="max-w-sm mx-auto bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl hover:-translate-y-2 transition-all duration-300"
+>
+  <!-- Image -->
+  <img
+    src="{{ butterfly.image.url }}"
+    alt="{{ butterfly.name }}"
+    class="w-full h-64 object-cover"
+  />
+
+  <!-- Card Body -->
+  <div class="p-6">
+    <!-- Name -->
+    <h3 class="text-2xl font-bold text-gray-800 mb-3">{{ butterfly.name }}</h3>
+
+    <!-- Description -->
+    <p class="text-gray-600 leading-relaxed mb-4">
+      {{ butterfly.description }}
+    </p>
+
+    <!-- Price -->
+    <p class="text-xl font-semibold text-green-600">₹{{ butterfly.price }}</p>
+  </div>
+</div>
+{% endblock %}
